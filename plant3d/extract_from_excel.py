@@ -88,11 +88,29 @@ def extract(source):
     wb = openpyxl.load_workbook(source, data_only=True)
     out, warn = {}, []
 
+    # Support both workbook revisions used by the project team.  The uploaded
+    # workbook has newer numbered sheet names; the bundled template uses the
+    # shorter legacy names.  Resolve aliases without changing any cell data.
+    SHEET_ALIASES = {
+        "10_Task_1": ("09_Task_1",),
+        "11_Task_2": ("10_Task_2",),
+        "12_Task_3": ("11_Task_3",),
+        "13_Task_4": ("12_Task_4",),
+        "14_Task_5": ("13_Task_5",),
+        "6-2_Routing": ("15_6.2_Routing",),
+        "6-4_Hydraulic": ("16_6.3_Hydraulic",),
+        "7-2_Hydraulic_Calculations": ("21_7.2_Hydraulic_Calculations",),
+        "7-3_Energy_Balance": ("22_7.3_Energy_Balance",),
+        "7-4_NPSH": ("23_7.4_NPSH",),
+    }
+
     def sheet(name):
-        if name not in wb.sheetnames:
-            warn.append(f"Sheet '{name}' not found")
-            return None
-        return wb[name]
+        candidates = (name,) + SHEET_ALIASES.get(name, ())
+        for candidate in candidates:
+            if candidate in wb.sheetnames:
+                return wb[candidate]
+        warn.append(f"Sheet '{name}' (or supported aliases {SHEET_ALIASES.get(name, ())}) not found")
+        return None
 
     # ---------------- Table 3-3 : streams -----------------------------------------------------
     ws = sheet("01_Stream_Data")
