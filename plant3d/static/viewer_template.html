@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;background:#e6edf3}
+#wrap{position:absolute;inset:0}
+#ctrl{position:absolute;left:10px;top:10px;width:232px;max-height:calc(100% - 70px);overflow:auto;background:rgba(255,255,255,.93);border-radius:10px;padding:10px 12px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:5}
+#ctrl h3{margin:0 0 6px;font-size:13px;color:#1f3b57}
+#ctrl .sec{margin:8px 0 3px;font-weight:bold;color:#35506b;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+#ctrl button{margin:2px 2px 2px 0;padding:4px 7px;border:1px solid #9db2c7;background:#f4f8fc;border-radius:6px;cursor:pointer;font-size:11.5px}
+#ctrl button:hover{background:#dfeaf5}
+#ctrl label{display:inline-block;width:49%;margin:1px 0}
+#ctrl input[type=range]{width:100%}
+#ctrl input[type=text],#ctrl select{width:100%;box-sizing:border-box;padding:3px;font-size:12px}
+#panelbtn{position:absolute;left:10px;bottom:10px;z-index:6;padding:5px 9px;border-radius:6px;border:1px solid #9db2c7;background:#fff;cursor:pointer;font-size:12px}
+#tip{position:absolute;display:none;pointer-events:none;background:rgba(20,32,46,.95);color:#fff;border-radius:8px;padding:8px 10px;font-size:12px;max-width:340px;z-index:9;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+#tip h4{margin:0 0 4px;font-size:13px;color:#ffd27a}
+#tip table td{padding:1px 6px 1px 0;vertical-align:top}#tip table td:first-child{color:#9fc0e0;white-space:nowrap}
+.chip{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:9px;font-size:10.5px;background:#555}
+.c-given{background:#2e7d32}.c-rule{background:#1565c0}.c-photo-verify{background:#e65100}.c-recommended{background:#6a1b9a}
+#panel{display:none;position:absolute;right:10px;top:10px;width:350px;max-height:calc(100% - 60px);overflow:auto;background:rgba(255,255,255,.96);border-radius:10px;font-size:12px;box-shadow:0 2px 12px rgba(0,0,0,.25);z-index:7}
+#panel .ph{display:flex;justify-content:space-between;align-items:center;background:#1f3b57;color:#fff;padding:8px 10px;border-radius:10px 10px 0 0;position:sticky;top:0}
+#panel .ph span{cursor:pointer;padding:0 4px}
+#panel table{width:100%;border-collapse:collapse}#panel td{padding:3px 9px;border-bottom:1px solid #e3e9ef;vertical-align:top}
+#panel td:first-child{color:#4a6279;width:38%}#panel th{background:#eef3f8;color:#1f3b57;text-align:left;padding:4px 9px;font-size:11.5px}
+#legend{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:8px;padding:7px 10px;font-size:11.5px;z-index:5;max-width:230px}
+#legend .sw{display:inline-block;width:22px;height:8px;margin-right:6px;border-radius:2px}#legend .bar{height:10px;width:190px;margin:4px 0 2px;border-radius:3px}#legend .bl{display:flex;justify-content:space-between;width:190px;font-size:10.5px}
+#status{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:12px;color:#35506b;background:rgba(255,255,255,.75);padding:2px 10px;border-radius:10px;z-index:4}
+#tourbar{display:none;position:absolute;left:50%;top:8px;transform:translateX(-50%);background:rgba(31,59,87,.95);color:#fff;border-radius:18px;padding:6px 12px;align-items:center;gap:10px;font-size:12.5px;z-index:8}
+#tourbar button{border:0;background:#ffd27a;border-radius:10px;padding:2px 9px;cursor:pointer}
+</style></head><body>
+<div id="wrap"></div>
+<div id="ctrl">
+ <h3>🏭 MomenTrans Gas – Unit 100 / 200</h3>
+ <input id="search" type="text" list="ids" placeholder="Find equipment / stream (e.g. P-102, 19)"><datalist id="ids"></datalist>
+ <div class="sec">Camera</div>
+ <button data-view="iso">Isometric</button><button data-view="plan">Plan</button><button data-view="south">Elevation</button>
+ <button data-view="process">Process area</button><button data-view="storage">Storage</button><button data-view="pump">P-102 system</button>
+ <div class="sec">Process</div>
+ <button id="tour">▶ Process tour</button>
+ <div class="sec">Layers</div>
+ <label><input type="checkbox" id="t_equip" checked> Equipment</label><label><input type="checkbox" id="t_pipes" checked> Pipes</label>
+ <label><input type="checkbox" id="t_dev" checked> Flow devices</label><label><input type="checkbox" id="t_lab" checked> Labels</label>
+ <label><input type="checkbox" id="t_flow" checked> Flow animation</label><label><input type="checkbox" id="t_racks" checked> Pipe racks</label>
+ <label><input type="checkbox" id="t_site" checked> Site / roads</label><label><input type="checkbox" id="t_grid"> Grid (10 m)</label>
+ <label><input type="checkbox" id="t_guides"> Rack tiers</label>
+ <div class="sec">Colour streams by</div>
+ <select id="colorby"><option value="category">Service (gas / liquid …)</option><option value="temperature">Temperature</option><option value="pressure">Pressure</option></select>
+ <div class="sec">Pipe thickness (visual ×)</div><input id="s_pipe" type="range" min="1" max="8" step="0.5" value="3">
+ <div class="sec">Flow speed (visual)</div><input id="s_speed" type="range" min="0.2" max="4" step="0.1" value="1.5">
+ <div style="margin-top:8px;color:#5b6b7a;font-size:11px">Mouse: drag = rotate · right-drag = pan · wheel = zoom · hover = data · click = full data sheet</div>
+</div>
+<button id="panelbtn">☰ controls</button>
+<div id="tip"></div><div id="panel"></div><div id="legend"></div><div id="status"></div>
+<div id="tourbar"><button id="tprev">◀</button><span id="tourcap"></span><button id="tnext">▶</button></div>
+<script>/*THREE*/</script>
+<script>/*ORBIT*/</script>
+<script>window.PLANT=/*DATA*/null;window.INIT=/*INIT*/null;</script>
+<script>/*APP*/</script>
+</body></html>
